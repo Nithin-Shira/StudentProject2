@@ -1,0 +1,103 @@
+﻿/* ===============================
+   COLOR VARIABLES
+=================================*/
+:root {
+    --bg: #f3f6fb;
+    --text: #1a1a1a;
+    --glass-bg: rgba(255,255,255,0.75);
+    --glass-border: rgba(0,0,0,0.06);
+    --primary: #0d6efd;
+    --secondary: #6c757d;
+    --card-radius: 16px;
+    --sidebar-width: 240px;
+}
+
+[data-theme="dark"] {
+    --bg: #0f1720;
+    --text: #e6eef5;
+    --glass-bg: rgba(20,24,28,0.6);
+    --glass-border: rgba(255,255,255,0.08);
+    --primary: #3ea3ff;
+}
+
+/* ===============================
+   GLOBAL
+=================================*/
+html, body {
+    background: var(--bg);
+    color: var(--text);
+    height: 100%;
+    font-family: "Inter", sans-serif;
+}
+
+/* ===============================
+   GLASS EFFECT
+=================================*/
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--card-radius);
+}
+
+/* ===============================
+   SIDEBAR
+=================================*/
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    padding-top: 75px;
+}
+
+    .sidebar .nav-link {
+        color: var(--text);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: var(--primary);
+            color: white !important;
+        }
+
+/* ===============================
+   TOPBAR
+=================================*/
+.topbar {
+    position: fixed;
+    left: var(--sidebar-width);
+    right: 0;
+    height: 64px;
+    top: 0;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ===============================
+   MAIN CONTENT
+=================================*/
+.content {
+    margin-left: calc(var(--sidebar-width) + 20px);
+    margin-top: 90px;
+    padding-bottom: 40px;
+}
+
+/* ===============================
+   STUDENT CARDS
+=================================*/
+.card.glass {
+    padding: 20px;
+    border-radius: 18px;
+}
+
+/* Avatar circle */
+.avatar {

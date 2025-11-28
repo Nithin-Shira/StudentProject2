@@ -1,0 +1,55 @@
+﻿@model Student
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<h2 class="fw-bold mb-4">Add Student</h2>
+
+<div class="card glass p-4" style="max-width:900px;margin:auto;">
+    <form method="post">
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <label class="form-label">Full Name</label>
+                <input name="FullName" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input name="Email" type="email" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Course</label>
+                <input name="Course" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">City</label>
+                <input name="City" class="form-control" />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                <input name="Phone" class="form-control" />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Fee Paid</label>
+                <input name="FeePaid" type="number" class="form-control" />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Admission Date</label>
+                <input name="AdmissionDate" type="date" value="@DateTime.Today.ToString("yyyy-MM-dd")"
+                       class="form-control" />
+            </div>
+
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a href="/Student" class="btn btn-secondary px-4">Back</a>
+            <button class="btn btn-primary px-5">Save</button>
+        </div>
+    </form>
+</div>

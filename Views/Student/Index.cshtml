@@ -1,0 +1,92 @@
+﻿@model List<Student>
+@{
+    ViewData["Title"] = "Dashboard";
+    var isAdmin = ViewBag.IsAdmin ?? false;
+}
+
+<h2 class="mb-4 fw-bold">Student Dashboard</h2>
+
+<!-- CHART + SUMMARY -->
+<div class="row mb-4">
+    <div class="col-lg-8">
+        <div class="card glass" style="height:320px;">
+            <canvas id="courseChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card glass p-3">
+            <h5 class="fw-bold">Summary</h5>
+            <p><strong>Total Students:</strong> @Model.Count()</p>
+            <p><strong>Page:</strong> @ViewBag.CurrentPage of @ViewBag.TotalPages</p>
+            <p><strong>Admin Logged in:</strong> @(isAdmin ? "Yes" : "No")</p>
+        </div>
+    </div>
+</div>
+
+<!-- SEARCH BAR -->
+<form method="get" class="d-flex mb-4" style="gap:10px;">
+    <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search student name, city, course..." />
+    <button class="btn btn-primary">Search</button>
+</form>
+
+<!-- STUDENT CARDS -->
+<div class="row g-4">
+    @foreach (var s in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card glass p-3 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="avatar" style="width:60px;height:60px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:22px;font-weight:600;">
+                        @s.FullName[0].ToString().ToUpper()
+                    </div>
+
+                    <div>
+                        <h5 class="mb-1">@s.FullName</h5>
+                        <div class="text-muted">@s.Email</div>
+                    </div>
+                </div>
+
+                <hr />
+
+                <p><strong>Course:</strong> @s.Course</p>
+                <p><strong>City:</strong> @s.City</p>
+                <p><strong>Fees Paid:</strong> ₹@s.FeePaid</p>
+
+                <div class="mt-auto d-flex gap-2">
+                    <a class="btn btn-outline-secondary btn-sm" href="/Student/Details/@s.Id">Details</a>
+
+                    @if (isAdmin)
+                    {
+                        <a class="btn btn-warning btn-sm" href="/Student/Edit/@s.Id">Edit</a>
+
+                        <form method="post" action="/Student/Delete/@s.Id">
+                            <button class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- PAGINATION -->
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        @{
+            int current = ViewBag.CurrentPage;
+            int total = ViewBag.TotalPages;
+            string search = ViewBag.Search;
+        }
+        @for (int i = 1; i <= total; i++)
+        {
+            <li class="page-item @(i == current ? "active" : "")">
+                <a class="page-link" href="/Student?search=@search&page=@i">@i</a>
+            </li>
+        }
+    </ul>
+</nav>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+}

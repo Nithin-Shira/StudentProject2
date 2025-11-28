@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Admin Login";
+}
+
+<div class="d-flex justify-content-center align-items-center" style="height:70vh;">
+    <div class="card glass p-4" style="width:400px;">
+
+        <h3 class="fw-bold text-center mb-3">Admin Login</h3>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-center">@ViewBag.Error</div>
+        }
+
+        <form method="post" action="/Account/Login">
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input name="username" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input name="password" type="password" class="form-control" required />
+            </div>
+
+            <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+            <button class="btn btn-primary w-100 mt-3">Login</button>
+        </form>
+
+        <div class="text-center mt-3 text-muted small">
+            Default: admin / Password123!
+        </div>
+    </div>
+</div>

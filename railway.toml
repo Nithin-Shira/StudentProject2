@@ -1,0 +1,2 @@
+[deploy]
+start = "dotnet StudentWebAppFull.dll"
